@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Artikel — KuhakuZr</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="eksperimen.css" />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .post-wrapper {
+        padding: 96px 0 2rem;
+        min-height: calc(100vh - 100px);
+      }
+      .post-meta-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 0.75rem;
+      }
+      .post-title {
+        font-size: 1.8rem;
+        line-height: 1.3;
+        margin-bottom: 0.5rem;
+      }
+      .post-thumb {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        border-radius: 12px;
+        margin: 1rem 0 1.25rem;
+        border: 1px solid var(--border);
+      }
+      .article-body {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.5rem;
+        line-height: 1.75;
+        color: var(--text);
+        overflow-wrap: break-word;
+      }
+      .article-body h1,
+      .article-body h2,
+      .article-body h3 {
+        margin: 1.2rem 0 0.5rem;
+      }
+      .article-body p {
+        margin-bottom: 0.9rem;
+      }
+      .article-body ul,
+      .article-body ol {
+        margin: 0.5rem 0 1rem 1.4rem;
+      }
+      .article-body img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 10px;
+        margin: 0.75rem 0;
+      }
+      .article-body a {
+        color: #38bdf8;
+        text-decoration: underline;
+      }
+      .article-body blockquote {
+        border-left: 3px solid var(--primary);
+        padding-left: 1rem;
+        color: var(--text-muted);
+        margin: 1rem 0;
+      }
+      .article-body pre {
+        background: #090d16;
+        padding: 1rem;
+        border-radius: 8px;
+        overflow-x: auto;
+        margin: 1rem 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Navigation -->
+    <nav>
+      <a href="/" class="brand-logo">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#ff0055"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"
+          ></path>
+          <polygon
+            points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"
+          ></polygon>
+        </svg>
+        KuhakuZr
+      </a>
+      <div class="menu-toggle" id="mobile-menu">
+        <i class="fa-solid fa-bars" id="menu-icon"></i>
+      </div>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/eksperimental">Lab Eksperimental</a>
+      </div>
+    </nav>
+
+    <div class="container-lab">
+      <main class="post-wrapper" id="postContainer">
+        <p class="text-muted">Memuat artikel...</p>
+      </main>
+
+      <div class="btn-dashboard">
+        <a href="/eksperimental" class="btn btn-lab">← Kembali Ke Lab</a>
+      </div>
+
+      <footer style="padding-bottom: 2rem">
+        <p>© Copyright 2026 KuhakuZr.</p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
+    <script>
+      // Ganti dengan Project URL & Publishable key Supabase kamu
+      const supabaseClient = supabase.createClient(
+        "https://vjigckrdelgygitaomzm.supabase.co",
+        "sb_publishable_T_LXOJTm-k82VoyiOmLMUg_SBxWI9dM",
+      );
+
+      async function loadPost() {
+        const container = document.getElementById("postContainer");
+        const params = new URLSearchParams(window.location.search);
+        const slug = params.get("slug");
+
+        if (!slug) {
+          container.innerHTML = `
+            <h2>Artikel tidak ditemukan</h2>
+            <p class="text-muted" style="margin-top: 0.5rem;">Slug artikel tidak tersedia di URL.</p>
+          `;
+          return;
+        }
+
+        const { data: post, error } = await supabaseClient
+          .from("posts")
+          .select("*")
+          .eq("slug", slug)
+          .eq("status", "published")
+          .single();
+
+        if (error || !post) {
+          container.innerHTML = `
+            <h2>Artikel tidak ditemukan</h2>
+            <p class="text-muted" style="margin-top: 0.5rem;">Postingan mungkin sudah dihapus atau masih berstatus draft.</p>
+          `;
+          return;
+        }
+
+        document.title = `${post.title} — KuhakuZr`;
+
+        const tanggal = new Date(post.created_at).toLocaleDateString("id-ID", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        });
+
+        const safeHtml = DOMPurify.sanitize(post.content || "");
+
+        container.innerHTML = `
+          <article>
+            <div class="post-meta-bar">
+              <span class="badge online">${post.category}</span>
+              <span class="text-muted">${tanggal}</span>
+            </div>
+            <h1 class="post-title">${post.title}</h1>
+            ${post.summary ? `<p class="text-muted">${post.summary}</p>` : ""}
+            ${post.thumbnail_url ? `<img src="${post.thumbnail_url}" alt="${post.title}" class="post-thumb" />` : ""}
+            <div class="article-body">${safeHtml}</div>
+          </article>
+        `;
+      }
+
+      loadPost();
+    </script>
+  </body>
+</html>

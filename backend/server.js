@@ -109,6 +109,10 @@ app.use(
 app.get(/.*/, (req, res) => {
   res.sendFile(path.join(__dirname, "../frontend/index.html"));
 });
+
+app.get("/post", (req, res) => {
+  res.sendFile(path.join(__dirname, "../frontend/post.html")); // sesuaikan path-nya
+});
 // Jalankan Server
 app.listen(PORT, () => {
   console.log(`🚀 Server Back-End aktif di http://localhost:${PORT}`);
