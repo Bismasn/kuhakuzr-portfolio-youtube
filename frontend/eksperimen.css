@@ -1,8 +1,11 @@
 /* Eksperimental lab */
 .container-lab {
   max-width: 880px;
+  min-height: 100vh;
   margin: 0 auto;
   padding: 0 1.25rem;
+  display: flex;
+  flex-direction: column;
 
   justify-content: center;
   align-items: center;
@@ -51,6 +54,11 @@
   top: 100%;
   left: 0;
   width: 100%;
+}
+
+footer {
+  margin-top: auto;
+  padding-bottom: 1.5rem;
 }
 
 @media (max-width: 768px) {
