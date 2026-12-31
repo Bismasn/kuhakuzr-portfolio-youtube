@@ -57,6 +57,8 @@
       }
       .article-body p {
         margin-bottom: 0.9rem;
+        text-align: justify;
+        text-justify: inter-word;
       }
       .article-body ul,
       .article-body ol {
@@ -188,7 +190,7 @@
               <span class="text-muted">${tanggal}</span>
             </div>
             <h1 class="post-title">${post.title}</h1>
-            ${post.summary ? `<p class="text-muted">${post.summary}</p>` : ""}
+            ${post.summary ? `<p class="text-muted" style="margin-bottom: 1rem;">${post.summary}</p>` : ""}
             ${post.thumbnail_url ? `<img src="${post.thumbnail_url}" alt="${post.title}" class="post-thumb" />` : ""}
             <div class="article-body">${safeHtml}</div>
           </article>

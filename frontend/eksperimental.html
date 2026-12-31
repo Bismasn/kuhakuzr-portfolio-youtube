@@ -200,7 +200,6 @@
         list.innerHTML = data
           .map(
             (p) => `
-      // <a href="post.html?slug=${encodeURIComponent(p.slug)}" class="link-item"></a>
         <a href="/post?slug=${encodeURIComponent(p.slug)}" class="link-item">
         <div class="link-left">
           <span class="link-icon">${p.category === "Minecraft" ? "⛏️" : "🔬"}</span>
